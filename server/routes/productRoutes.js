@@ -3,6 +3,21 @@ const Product = require("../models/Product");
 
 // ✅ ONLY ONE GET ROUTE
 // ✅ ONLY ONE GET ROUTE (FINAL)
+// ✅ GET SINGLE PRODUCT (DETAIL PAGE)
+router.get("/:id", async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    res.status(200).json(product);
+  } catch (err) {
+    console.log("ERROR:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
 
 router.get("/", async (req, res) => {
   try {
